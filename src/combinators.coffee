@@ -23,7 +23,6 @@ Combinators =
               return true
             if event.name == "rejected"
               return false
-      .when "retry", ->
 
   get: ( co ) ->
     co.when "ok", ( event ) ->
