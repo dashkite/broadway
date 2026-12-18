@@ -16,7 +16,7 @@ Combinators =
         presence = await Registry.get "presence"
 
         application.navigate name: "connect"
-        
+
         do ->
           for await event from presence.subscribe()
             if event.name == "connect"
@@ -27,7 +27,7 @@ Combinators =
   get: ( co ) ->
     co.when "ok", ( event ) ->
       @publish event
-      @publish 
+      @publish
         name: "value"
         scope: "resource"
         value: event.response.content
@@ -58,13 +58,13 @@ Combinators =
   put: ( co ) ->
     co.when "ok", ( event ) ->
       @publish event
-      @publish 
+      @publish
         name: "value"
         scope: "resource"
         value: event.response.content
     co.when "created", ( event ) ->
       @publish event
-      @publish 
+      @publish
         name: "created"
         scope: "resource"
         value: event.response.content
@@ -75,7 +75,7 @@ Combinators =
       @publish event
 
   wildcard: ( co ) ->
-    co.when "*", ( event ) -> 
+    co.when "*", ( event ) ->
       @publish event
 
   start: ( co ) -> co.start()

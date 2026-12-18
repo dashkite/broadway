@@ -11,9 +11,9 @@ import conformance from "@dashkite/belmont/test/conformance"
 
 import Broadway from "../src"
 import configuration from "./configuration"
-{ origin } = configuration
-
 import Servers from "./server"
+
+{ origin } = configuration
 
 # Register Broadway for tests
 Providers.add "https", Broadway
@@ -36,10 +36,10 @@ factory =
       }
 
   creatable: ->
-    resource: await Resource.resolve { 
+    resource: await Resource.resolve {
         origin
         name: "posts"
-        bindings: {} 
+        bindings: {}
       }
     data: { title: "New Post", body: "I'm a teapot" }
 

@@ -31,7 +31,7 @@ app.post "/posts", ( request, response ) ->
 
 app.get "/posts/:address", ( request, response ) ->
   { address } = request.params
-  if ( post = state.posts[ address ] )?
+  if ( post = state.posts[ address ])?
     response.status( 200 ).json post
   else
     response.status( 404 ).send()
