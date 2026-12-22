@@ -24,7 +24,36 @@ resources:
           content-type: [ "application/json" ]
         response:
           content-type: [ "application/json" ]
-          status: [ 200, 201 ]
+          status: [ 200, 201, 204 ]
+      patch:
+        request:
+          content-type: [ "application/json" ]
+        response:
+          content-type: [ "application/json" ]
+          status: [ 200, 201, 204 ]
       delete:
         response:
-          status: [ 200 ]
+          status: [ 200, 204 ]
+  events:
+    template: "/events"
+    methods:
+      post:
+        request:
+          content-type: [ "application/json" ]
+        response:
+          content-type: [ "application/json" ]
+          status: [ 200, 201 ]
+  protected:
+    template: "/protected"
+    methods:
+      get:
+        response:
+          content-type: [ "application/json" ]
+          status: [ 200, 401 ]
+  failure:
+    template: "/failures/{code}"
+    methods:
+      get:
+        response:
+          content-type: [ "application/json" ]
+          status: [ 200, 403, 422, 500 ]
